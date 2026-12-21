@@ -1,0 +1,10 @@
+{
+  "name": "construction-dashboard",
+  "version": "1.6.0",
+  "description": "Construction site readiness gate: workers, credentials, SWMS, equipment and incidents (static SPA with local fallback mode and Supabase backend).",
+  "private": true,
+  "scripts": {
+    "check": "node --check dist/app.js && node --check dist/worker-credentials.js && node --check dist/document-attachments.js && node --check dist/notification-highlight.js && node --check dist/notification-focus.js && node --check dist/beginner-help.js && node --check dist/metric-glossary.js && node --check dist/metric-help.js && node --check dist/settings-extras.js && node --check dist/global-search-ui.js",
+    "serve": "npx serve dist"
+  }
+}

@@ -1,0 +1,71 @@
+/* Shared Settings shell.
+   Colours come from each dashboard's own tokens so the shell adopts the host's
+   palette instead of imposing one; only structure, spacing and states are shared. */
+
+.vs-settings{--vs-line:var(--line,#e3e8e6);--vs-surface:var(--surface,#fff);--vs-brand:var(--brand,#125b4c);--vs-brand-soft:var(--brand2,#dcefe9);--vs-muted:var(--muted,#6b7a76);--vs-ink:var(--ink,#13211d);display:grid;gap:18px}
+
+/* ---- tabs ---- */
+.vs-tabs{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.vs-tab{flex:0 0 auto;border:1px solid var(--vs-line);background:var(--vs-surface);color:var(--vs-muted);border-radius:999px;padding:9px 16px;font-size:.875rem;font-weight:700;white-space:nowrap;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.vs-tab:hover{color:var(--vs-ink);border-color:var(--vs-brand)}
+.vs-tab.is-active{background:var(--vs-brand);border-color:var(--vs-brand);color:#fff}
+.vs-tab:focus-visible,.vs-icon-btn:focus-visible,.vs-btn:focus-visible,.vs-name input:focus-visible,.vs-panel:focus-visible{outline:3px solid color-mix(in srgb,var(--vs-brand) 45%,transparent);outline-offset:2px}
+
+/* ---- cards ---- */
+.vs-panel{display:grid;gap:16px}
+.vs-card{background:var(--vs-surface);border:1px solid var(--vs-line);border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(20,50,42,.05)}
+.vs-card+.vs-card{margin-top:16px}
+.vs-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px}
+.vs-card-head h2{margin:0 0 4px;font-size:1.05rem}
+.vs-card-head p{margin:0;color:var(--vs-muted);font-size:.875rem}
+.vs-note{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:var(--vs-brand-soft);color:var(--vs-brand);font-size:.8125rem;font-weight:600}
+.vs-hint{margin:10px 0 0;color:var(--vs-muted);font-size:.8125rem}
+
+/* ---- table ---- */
+.vs-table-wrap{overflow-x:auto;border:1px solid var(--vs-line);border-radius:12px}
+.vs-table{width:100%;border-collapse:collapse;font-size:.875rem;min-width:520px}
+.vs-table th{text-align:start;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:var(--vs-muted);background:color-mix(in srgb,var(--vs-line) 28%,transparent);padding:10px 12px;font-weight:800;white-space:nowrap}
+.vs-table td{padding:10px 12px;border-top:1px solid var(--vs-line);vertical-align:middle;height:52px}
+.vs-table tbody tr:hover{background:color-mix(in srgb,var(--vs-brand) 4%,transparent)}
+.vs-row-hidden{opacity:.58}
+.vs-ord{white-space:nowrap;width:1%}
+.vs-ord-n{display:inline-grid;place-items:center;width:22px;height:22px;margin-inline-end:8px;border-radius:7px;background:color-mix(in srgb,var(--vs-line) 45%,transparent);color:var(--vs-muted);font-size:.72rem;font-weight:800}
+.vs-move{display:inline-flex;gap:4px}
+.vs-icon-btn{width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--vs-line);background:var(--vs-surface);color:var(--vs-ink);border-radius:8px;cursor:pointer;font-size:.8rem;line-height:1}
+.vs-icon-btn:hover:not(:disabled){border-color:var(--vs-brand);color:var(--vs-brand)}
+.vs-icon-btn:disabled{opacity:.34;cursor:not-allowed}
+.vs-mod{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vs-mod-icon{color:var(--vs-brand);font-weight:800}
+.vs-mod-name{font-weight:700}
+.vs-badge{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--vs-brand-soft);color:var(--vs-brand);font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.vs-badge-muted{background:color-mix(in srgb,var(--vs-line) 55%,transparent);color:var(--vs-muted)}
+.vs-name input{width:100%;min-width:140px;padding:8px 10px;border:1px solid var(--vs-line);border-radius:9px;background:var(--vs-surface);color:var(--vs-ink);font:inherit;font-size:.875rem}
+.vs-vis{width:1%;white-space:nowrap}
+.vs-locked{color:var(--vs-muted);cursor:help}
+
+/* ---- buttons ---- */
+.vs-btn{border-radius:10px;padding:9px 16px;font:inherit;font-size:.875rem;font-weight:700;cursor:pointer;border:1px solid var(--vs-line);background:var(--vs-surface);color:var(--vs-ink);min-height:38px}
+.vs-btn-primary{background:var(--vs-brand);border-color:var(--vs-brand);color:#fff}
+.vs-btn-soft{background:var(--vs-brand-soft);border-color:transparent;color:var(--vs-brand)}
+.vs-btn-ghost{background:transparent}
+.vs-btn:hover{filter:brightness(1.05)}
+.vs-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+
+/* ---- RTL ---- */
+[dir="rtl"] .vs-table th{text-align:start}
+[dir="rtl"] .vs-ord-n{margin-inline-end:8px}
+
+/* ---- responsive ---- */
+@media(max-width:760px){
+  .vs-card{padding:16px;border-radius:14px}
+  .vs-card-head{flex-direction:column;gap:8px}
+  .vs-actions .vs-btn{flex:1 1 auto}
+}
+@media(max-width:520px){
+  .vs-tabs{margin-inline:-4px;padding-inline:4px}
+  .vs-table{min-width:460px}
+  .vs-name input{min-width:110px}
+}
+
+/* tabify: cards that were a grid become one panel at a time */
+.vs-tabified [hidden]{display:none!important}

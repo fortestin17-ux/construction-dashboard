@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Company Construction — Site Readiness Gate dashboard">
+  <title>Company — Construction</title>
+  <script>(function(){try{if(localStorage.getItem('vs_build:sidebarCollapsed')==='1'&&innerWidth>1024)document.documentElement.classList.add('sidebar-collapsed')}catch(e){console.error(e)}})();</script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="settings-shell.css?v=1.0.0">
+  <link rel="stylesheet" href="beginner-help.css?v=1.3.0">
+</head>
+<body>
+  <section id="loginView" class="login">
+    <form id="loginForm" class="login-card">
+      <div class="login-brand"><div class="brand-logo-wrap"><img class="brand-logo" alt="Company"></div></div>
+      <h1 data-i18n="app.title">Xây dựng · Site Readiness</h1>
+      <p class="muted" data-i18n="login.subtitle">Cổng kiểm soát điều kiện vào công trường cho nhà thầu vừa và nhỏ.</p>
+      <div class="login-tabs" role="tablist"><button type="button" role="tab" id="tabSignin" class="active" aria-selected="true" data-i18n="login.tabSignin">Sign in</button><button type="button" role="tab" id="tabSignup" aria-selected="false" data-i18n="login.tabSignup">Create account</button></div>
+      <label class="field signup-only"><span data-i18n="login.fullName">Full name</span><input id="signupName" autocomplete="name" minlength="2"></label>
+      <label class="field"><span data-i18n="login.id">ID</span><input id="loginId" placeholder="Enter ID" required autocomplete="username"></label>
+      <label class="field"><span data-i18n="login.password">Mật khẩu</span><input id="loginPw" type="password" placeholder="Enter password" required autocomplete="current-password"></label>
+      <div class="login-msg" id="loginMsg" role="status"></div><button class="btn primary wide" id="loginSubmit" data-i18n="login.signIn">Đăng nhập</button><button type="button" class="app-google-login" onclick="window.startGoogleLogin&&window.startGoogleLogin()" aria-label="Sign in with Google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A10.99 10.99 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.09A6.6 6.6 0 0 1 5.49 12c0-.73.13-1.44.35-2.09V7.07H2.18A10.98 10.98 0 0 0 1 12c0 1.77.42 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.07.56 4.21 1.65l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg><span>Sign in with Google</span></button>
+      <div id="loginLangSelect" class="lang-picker login-lang" aria-label="Language"></div>
+      <div class="login-foot">Company Construction Internal System · <span data-i18n="login.footer">Authorized users only</span></div>
+    </form>
+  </section>
+  <div id="appShell" class="shell hidden">
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <button class="sidebar-border-toggle" id="sidebarToggleBtn" type="button" aria-label="Toggle sidebar">
+        <svg class="icon-collapse" width="14" height="66" viewBox="0 0 14 66" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="tab-bg" d="M0 9L14 14.8182V51.1818L0 57V9Z" fill="white"/><path class="tab-arrow" d="M9.25 29.33V28.36c0-.08-.1-.13-.16-.08l-5.64 4.4a.4.4 0 0 0 0 .64l5.64 4.4c.07.05.16 0 .16-.08v-.97c0-.06-.03-.12-.07-.16l-4.5-3.51 4.5-3.52c.04-.03.07-.09.07-.15z" fill="#8C8C8C"/></svg>
+        <svg class="icon-expand" width="14" height="66" viewBox="0 0 14 66" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="tab-bg" d="M0 8L14 13.8182V50.1818L0 56V8Z" fill="white"/><path class="tab-arrow" d="M9.77 32.69L4.14 28.28a.1.1 0 0 0-.17.08v.97c0 .06.03.12.07.16l4.5 3.51-4.5 3.52a.2.2 0 0 0-.07.15v.97c0 .08.1.13.16.08l5.64-4.4a.4.4 0 0 0 0-.64z" fill="#8C8C8C"/></svg>
+      </button>
+      <div class="sidebar-content">
+        <div class="brand"><div class="brand-logo-wrap"><img class="brand-logo" alt="Company"></div><div class="brand-text"><b class="brand-company">Company</b><span class="brand-system" data-i18n="app.title">Xây dựng</span><small class="brand-ver">v1.3-1</small></div></div>
+        <nav id="nav" class="nav"></nav>
+        <div class="side-foot"><span data-i18n="app.workspace">Site Readiness workspace</span><br><span id="syncStamp" data-i18n="sync.local">Chế độ cục bộ · chưa đồng bộ</span></div>
+      </div>
+    </aside>
+    <div id="scrim"></div>
+    <main class="main">
+      <header class="topbar">
+        <div class="actions"><button id="menuBtn" class="btn ghost drawer" aria-label="Open menu">☰</button><input id="globalSearch" class="search" placeholder="Tìm công trường, nhân sự…"></div>
+        <div class="actions top-actions"><div id="languageSelect" class="lang-picker" aria-label="Language"></div><button id="qrScanBtn" class="icon-btn" aria-label="QR scan" title="QR Quick-Scan">⌯</button><button id="helpCenterBtn" class="icon-btn" aria-label="Help" title="Hướng dẫn">?</button><button id="notificationBtn" class="icon-btn" aria-label="Notifications">🔔<span id="notificationBadge" class="badge hidden">0</span></button><button id="syncBtn" class="btn soft">↻ <span class="label" data-i18n="common.sync">Đồng bộ</span></button><button id="themeBtn" class="icon-btn" aria-label="Theme">◐</button><button id="logoutBtn" class="btn ghost" data-i18n="common.signOut">Đăng xuất</button></div>
+      </header>
+      <div class="main-grid">
+        <section id="content" class="content"></section>
+        <aside id="contextRail" class="context-rail" aria-label="Context rail"></aside>
+      </div>
+    </main>
+  </div>
+  <div id="modal" class="modal hidden"></div><div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="catalogue.au.js?v=1.2.2"></script>
+  <script src="supabaseClient.js?v=1.1.0"></script>
+  <script src="app.js?v=1.6.0"></script>
+<script src="settings-shell.js?v=1.0.0"></script>
+<script src="settings-construction.js?v=1.0.0"></script>
+  <script src="worker-credentials.js?v=1.0.0"></script>
+  <script src="setting-staff-master.js?v=1.0.0"></script>
+  <script src="settings-extras.js?v=1.0.0"></script>
+  <script src="setting-access-requests.js?v=1.0.0"></script>
+  <script src="setting-timezone.js?v=1.0.0"></script>
+  <script src="document-attachments.js?v=1.0.0"></script>
+  <link rel="stylesheet" href="metric-help.css?v=1.1.2">
+  <script src="beginner-glossary.js?v=1.0.0"></script>
+  <script src="metric-glossary.js?v=1.1.2"></script>
+  <script src="beginner-help.js?v=1.1.2"></script>
+  <script src="metric-help.js?v=1.1.2"></script>
+  <link rel="stylesheet" href="ops-tools.css?v=1.0.0">
+  <link rel="stylesheet" href="modern-overlay.css?v=4.8">
+  <script src="ops-tools.js?v=1.1.0"></script>
+  <script src="localized-date-format.js?v=1.0.0"></script>
+  <script src="localized-date-picker.js?v=1.0.0"></script>
+  <script src="notification-highlight.js?v=1.3.0"></script>
+  <script src="notification-focus.js?v=1.1.1"></script>
+  <script src="global-search-ui.js?v=1.0.0"></script>
+  <script src="ux-refactor.js?v=1.0.3"></script>
+  <script src="rbac-dialog.js?v=1.0.1"></script>
+  <script src="critical-fixes.js?v=1.0.2"></script>
+  <script src="settings-permission-guard.js?v=1.0.0"></script>
+  <script src="account-layout.js?v=1.0.0"></script>
+  <script src="vendor/skills/data-client-errors.js?v=1.0.0"></script>
+  <script src="setting-admin-notice.js?v=1.0.0"></script>
+  <script src="setting-change-log.js?v=1.0.0"></script>
+  <script src="setting-video-guide.js?v=1.0.0"></script>
+<script type="module" src="./vendor/skills/_bootstrap.js" data-app-skills-bootstrap></script>
+</body>
+</html>
